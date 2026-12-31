@@ -1,0 +1,308 @@
+/* Guidance uses the same theme tokens as the rest of the workspace. */
+.heading-help {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.86rem;
+  padding: 0.24rem 0;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+  border: 0;
+  background: transparent;
+  color: hsl(var(--tone));
+}
+.heading-help svg,
+.guide-top svg {
+  width: 1.06rem;
+  height: 1.06rem;
+}
+.heading-help:hover {
+  background: transparent;
+  text-decoration: underline;
+}
+.guide-top {
+  background: var(--tint);
+  color: var(--acc);
+}
+.workspace-prompt {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  color: #d1cdf5;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  max-width: 32rem;
+}
+.light .workspace-prompt {
+  color: #514370;
+}
+.workspace-prompt svg {
+  transform: rotate(180deg);
+  color: inherit;
+}
+.starter-row {
+  padding-block: 0.95rem;
+}
+.starter-row > div {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.starter-row:last-child {
+  padding-bottom: 0;
+}
+.starter-row button {
+  flex-shrink: 0;
+}
+.starter-row .tile {
+  display: grid;
+}
+.starter-row b {
+  font-size: 0.98rem;
+}
+.first-ledger .line {
+  margin-bottom: 0.55rem;
+}
+.first-ledger > p {
+  margin-bottom: 0.2rem;
+}
+.starter-options summary {
+  padding: 0.75rem 0;
+}
+.starter-options {
+  margin-bottom: 0;
+}
+.starter-options .actions {
+  padding: 0.3rem 0;
+}
+#coach,
+.coach-ring {
+  position: fixed;
+  z-index: 10;
+  box-sizing: border-box;
+}
+.coach-ring {
+  pointer-events: none;
+  z-index: 9;
+  border: 2px solid var(--mint);
+  border-radius: 16px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--mint) 14%, transparent);
+}
+#coach {
+  width: min(358px, calc(100vw - 24px));
+  padding: 1.05rem 1.15rem 1.15rem;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--mint) 50%, var(--line));
+  background: var(--panel);
+  color: var(--text);
+  box-shadow:
+    0 14px 50px #0203185e,
+    0 4px 8px #05081224;
+}
+#coach .line {
+  margin-bottom: 0.65rem;
+}
+#coach strong {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--mint);
+  font-size: 0.84rem;
+}
+#coach strong svg {
+  width: 18px;
+  height: 18px;
+}
+#coach h2 {
+  font-size: 1.14rem;
+  letter-spacing: -0.02em;
+}
+#coach p {
+  font-size: 0.94rem;
+  margin: 0.42rem 0 0.95rem;
+  line-height: 1.53;
+}
+#coach .line button {
+  padding: 0.2rem;
+  font-size: 0.82rem;
+}
+#coach .actions {
+  gap: 0.36rem;
+}
+#coach .actions button {
+  padding: 0.6rem 0.75rem;
+  font-size: 0.87rem;
+}
+#coach .actions .primary {
+  background: var(--mint);
+  color: var(--bg);
+}
+#coach .actions svg {
+  width: 17px;
+  height: 17px;
+}
+.coach-pointer {
+  position: absolute;
+  top: -23px;
+  left: var(--pin);
+  width: 26px;
+  height: 21px;
+  margin-left: -13px;
+  pointer-events: none;
+}
+.coach-pointer::after,
+.coach-pointer::before {
+  content: "";
+  display: block;
+  width: 11px;
+  height: 11px;
+  margin: 2px auto -5px;
+  border: solid var(--mint);
+  border-width: 3px 3px 0 0;
+  transform: rotate(-45deg);
+  border-radius: 2px;
+}
+.coach-pointer::after {
+  opacity: 0.5;
+}
+#coach.above .coach-pointer {
+  top: auto;
+  bottom: -23px;
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .coach-pointer::before,
+  .coach-pointer::after {
+    animation: hint-lift 1.4s ease-in-out 4;
+  }
+  .coach-direction svg {
+    animation: hint-tap 1.4s ease-in-out 4;
+  }
+  @keyframes hint-lift {
+    50% {
+      translate: 0 -4px;
+    }
+  }
+  @keyframes hint-tap {
+    50% {
+      translate: 0 4px;
+    }
+  }
+}
+.intro-lesson {
+  background: var(--tint);
+  padding: 1.15rem;
+  border-radius: 15px;
+  margin-bottom: 1rem;
+}
+.intro-lesson p {
+  font-size: 0.95rem;
+  margin: 0.4rem 0 1rem;
+}
+.guide-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.guide-list .topic {
+  text-align: left;
+  justify-content: flex-start;
+  gap: 0.85rem;
+  padding: 0.9rem;
+}
+.guide-list .topic small {
+  font-weight: 500;
+  margin-top: 0.2rem;
+}
+.guide-list .topic svg {
+  color: var(--acc);
+}
+.coach-direction,
+.practice-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--mint);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.practice-label {
+  background: color-mix(in srgb, var(--mint) 10%, var(--panel));
+  padding: 0.58rem 0.82rem;
+  border-radius: 10px;
+  margin-bottom: 0.85rem;
+}
+.practice-label ~ p {
+  font-size: 0.95rem;
+  margin: 0.9rem 0;
+}
+.practice-label ~ label textarea {
+  min-height: 80px;
+}
+.coach-direction {
+  justify-content: center;
+  text-align: center;
+}
+.field-tip {
+  font-size: 0.9rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  background: var(--tint);
+  color: var(--text);
+  border-radius: 12px;
+}
+@media (max-width: 960px) {
+  .top .guide-top {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .guide-list {
+    grid-template-columns: 1fr;
+  }
+  .heading-help {
+    margin: 0;
+    font-size: 0.82rem;
+  }
+  .workspace-prompt {
+    font-size: 0.83rem;
+    margin-top: 0.65rem;
+  }
+  .starter-row .tile {
+    display: none;
+  }
+  .starter-row button {
+    font-size: 0.8rem;
+    padding: 0.55rem;
+  }
+  .starter-row button svg {
+    display: none;
+  }
+  .starter-row small {
+    font-size: 0.8rem;
+  }
+  .starter-row b {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 360px), (max-height: 560px) {
+  #coach {
+    padding: 0.72rem 0.85rem;
+  }
+  #coach .actions button {
+    font-size: 0.82rem;
+    padding: 0.48rem 0.6rem;
+  }
+  #coach .line {
+    margin-bottom: 0.33rem;
+  }
+  #coach p {
+    font-size: 0.86rem;
+    margin: 0.25rem 0 0.6rem;
+  }
+}
+@media (max-height: 350px) {
+  #coach {
+    max-height: 65dvh;
+    overflow: auto;
+  }
+}

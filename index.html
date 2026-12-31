@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Finora — Personal Finance Studio</title>
+    <meta
+      name="description"
+      content="Money, in focus. An educational workspace for fictional data for tracking spending, budgeting and exploring upcoming cash flow."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="guide.css" />
+    <link rel="stylesheet" href="motion.css" />
+    <link rel="stylesheet" href="v5.css" />
+    <link rel="stylesheet" href="responsive.css?release=9" />
+    <link rel="stylesheet" href="flight.css?release=17" />
+    <link rel="stylesheet" href="access.css?release=15" />
+    <link rel="icon" href="mark.svg" />
+  </head>
+  <body>
+    <!-- Launch the skippable tour before showing any stored records. -->
+    <dialog id="intro" aria-label="Finora video guide"></dialog>
+    <!-- The welcome screen and workspace never share rendered amounts. -->
+    <div id="account-gateway" hidden></div>
+    <div id="root"></div>
+    <!-- A native dialog handles focus trapping and the Escape key. -->
+    <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+    <div id="toast" role="status"></div>
+    <!-- Classic scripts keep the extracted app usable directly from disk. -->
+    <script src="icons.js"></script>
+    <script src="engine.js"></script>
+    <script src="data.js?release=v18"></script>
+    <script src="capture.js?release=9"></script>
+    <script src="advice.js?release=20"></script>
+    <script src="guide.js?release=9"></script>
+    <script src="flight.js?release=17"></script>
+    <script src="motion.js?release=9"></script>
+    <script src="plots.js"></script>
+    <script src="student.js"></script>
+    <script src="academy.js?release=9"></script>
+    <script src="player.js?release=9"></script>
+    <script src="portable.js"></script>
+    <script src="profiles.js"></script>
+    <script src="fx.js?release=15"></script>
+    <script src="access.js?release=19"></script>
+    <script src="app.js?release=19"></script>
+  </body>
+</html>

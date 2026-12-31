@@ -1,0 +1,922 @@
+/* Daily workspace. Labels and values are separate flex items at any width. */
+.line {
+  gap: 0.65rem;
+}
+.group > .line {
+  flex-wrap: wrap;
+}
+.group > .line > span:last-child {
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+}
+.daily-strip,
+.daily-strip > div,
+.keys,
+.tooltip-area,
+.receipt-example {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.daily-strip,
+.receipt-example {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 18px;
+  justify-content: space-between;
+  padding: 1rem 1.3rem;
+  flex-wrap: wrap;
+}
+.daily-strip > div > svg {
+  color: var(--acc);
+  width: 1.7rem;
+  height: 1.7rem;
+  flex-shrink: 0;
+}
+.daily-strip > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.daily-strip b {
+  margin-right: 0.45rem;
+}
+.wallet-list,
+#scenarioPanel {
+  margin: 1rem 0;
+  scroll-margin-top: 110px;
+}
+.wallet-list > summary,
+#scenarioPanel > summary {
+  color: var(--acc);
+  font-size: 0.93rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+[data-view="Overview"] .stat:first-child {
+  position: relative;
+  overflow: hidden;
+}
+[data-view="Overview"] .stat:first-child:after {
+  content: "₹";
+  font: 800 20px/1 system-ui;
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(130deg, #fff4a8, #efa520);
+  border: 2px solid #fff3b3;
+  color: #944906;
+  box-shadow:
+    3px 2px #a35d21,
+    5px 4px 14px #13053180;
+  transform: perspective(140px) rotateY(-32deg) rotate(-15deg);
+  animation: credit 0.92s both;
+  pointer-events: none;
+}
+[data-view="Overview"] .stat:first-child > small {
+  padding-right: 30px;
+}
+@keyframes credit {
+  from {
+    opacity: 0;
+    transform: perspective(140px) translateY(-2rem) rotateY(280deg);
+  }
+}
+[data-view="Overview"] .title [data-action="capture"] {
+  box-shadow: 0 4px 24px #66ebbe27;
+}
+.receipt-example {
+  margin: 1rem 0;
+  padding: 0.7rem;
+  background: var(--bg);
+}
+.receipt-example pre {
+  font: 600 0.89rem/1.65 monospace;
+  white-space: pre-wrap;
+  margin: 0.25rem;
+}
+.alloc {
+  display: flex;
+  gap: 2px;
+  overflow: hidden;
+  height: 20px;
+  border-radius: 8px;
+  background: var(--bg);
+  animation: grow 0.55s ease;
+  transform-origin: left;
+}
+.alloc span {
+  background-image: linear-gradient(
+    #ffffff3d,
+    transparent 30%,
+    #0002
+  ) !important;
+  min-width: 1px;
+}
+.keys {
+  flex-wrap: wrap;
+  margin: 1rem 0;
+  color: var(--dim);
+  font-weight: 650;
+  font-size: 0.86rem;
+  gap: 0.5rem 1.1rem;
+}
+.keys .dot {
+  margin-right: 0.4rem;
+}
+#scenarioPanel .card {
+  margin-top: 0.8rem;
+}
+#scenarioPanel .grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+}
+#scenarioPanel .answer .row {
+  flex-wrap: wrap;
+}
+.goal-ring {
+  animation: goalRise 0.62s cubic-bezier(0.16, 0.72, 0.31, 1);
+}
+@keyframes goalRise {
+  from {
+    transform: perspective(340px) rotateX(65deg) translateY(20px);
+    opacity: 0.35;
+  }
+}
+.event-date {
+  transform-origin: center top;
+  animation: flipDay 0.48s ease-out;
+}
+@keyframes flipDay {
+  from {
+    transform: perspective(220px) rotateX(-70deg);
+  }
+}
+#response {
+  white-space: normal;
+  padding: 1.25rem;
+  overflow-wrap: anywhere;
+}
+#response .stats {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  margin-top: 1rem;
+}
+#response p,
+#response .actions {
+  margin: 1rem 0;
+}
+#response h3 {
+  font-size: 1.13rem;
+  margin: 0.55rem 0;
+}
+#response .stats .stat {
+  background: var(--panel);
+  color: var(--text);
+  --dim: var(--text);
+  border: 1px solid var(--line);
+}
+#response .stat .link {
+  color: var(--acc);
+}
+/* Axis labels stay in CSS pixels. Only the paths stretch. */
+.plot {
+  position: relative;
+  margin: 2rem 1.2rem 3rem 4.8rem;
+  height: clamp(220px, 29vw, 338px);
+  font-variant-numeric: tabular-nums;
+  color: var(--acc);
+}
+.columns {
+  height: 185px;
+  display: flex;
+  justify-content: space-between;
+  margin-right: 0.15rem;
+  margin-left: 4.4rem;
+}
+.gridline,
+.under,
+.scrub,
+.scrub svg,
+.cursor,
+.date-ticks {
+  position: absolute;
+  inset: 0;
+}
+.gridline {
+  bottom: auto;
+  height: 0;
+  border-top: 1px solid var(--line);
+  pointer-events: none;
+}
+.gridline span {
+  position: absolute;
+  right: calc(100% + 0.55rem);
+  transform: translateY(-55%);
+  white-space: nowrap;
+}
+.gridline span,
+.period small,
+.date-ticks span {
+  font-size: clamp(0.68rem, 1vw, 0.82rem);
+  font-weight: 650;
+  color: var(--dim);
+}
+.zero-line {
+  border-top: 1px dashed var(--dim);
+}
+.zero-line span {
+  color: var(--text);
+  font-weight: 800;
+}
+.under {
+  background: linear-gradient(#ed577f14, #ed577f28);
+}
+.period {
+  width: 16.1%;
+  position: relative;
+  display: flex;
+  align-items: end;
+  gap: 6%;
+  justify-content: center;
+}
+.period i {
+  background: var(--mint);
+  width: 33%;
+  border-radius: 4px 4px 0 0;
+  animation: columnIn 0.58s ease-out both;
+  transform-origin: bottom;
+}
+.period i + i {
+  background: var(--acc);
+}
+.period small,
+.date-ticks span {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  white-space: nowrap;
+}
+@keyframes columnIn {
+  from {
+    transform: scaleY(0);
+  }
+}
+.scrub {
+  cursor: crosshair;
+  touch-action: pan-y;
+  animation: traceIn 0.65s both ease-out;
+}
+.scrub:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 5px;
+}
+.scrub svg {
+  height: 100%;
+  width: 100%;
+  overflow: visible;
+}
+.timeline .keys {
+  color: var(--acc);
+}
+.timeline .keys button {
+  margin-left: auto;
+  font-size: 0.85rem;
+}
+.timeline .keys button[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--acc);
+}
+.timeline:not(.comparing) .delayed {
+  display: none;
+}
+.delayed {
+  color: var(--warn);
+}
+@keyframes traceIn {
+  from {
+    clip-path: inset(-10px 102% -10px -10px);
+  }
+  to {
+    clip-path: inset(-10px -10px);
+  }
+}
+.cursor {
+  left: var(--cursor);
+  width: 1px;
+  height: 100%;
+  border-left: 1px solid currentColor;
+}
+.point {
+  position: absolute;
+  display: block;
+  height: 10px;
+  width: 10px;
+  background: currentColor;
+  border-radius: 100%;
+  border: 2px solid var(--panel);
+  transform: translate(-50%, -50%);
+}
+.point.delayed {
+  border-radius: 1px;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.cursor .point {
+  width: 14px;
+  height: 14px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 22%, transparent);
+}
+.date-ticks {
+  pointer-events: none;
+}
+.date-ticks span {
+  transform: translateX(-50%);
+}
+.date-ticks span:first-child {
+  transform: translateX(-22%);
+}
+.date-ticks span:last-child {
+  transform: translateX(-70%);
+}
+.tooltip-area {
+  padding: 0.85rem;
+  background: var(--bg);
+  border-radius: 15px;
+  margin-bottom: 1rem;
+  justify-content: space-between;
+}
+.tooltip-area button {
+  padding: 0.52rem;
+}
+.readout {
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-size: 0.87rem;
+}
+.readout b,
+.readout span {
+  display: block;
+}
+.readout .delayed {
+  margin-top: 0.4rem;
+}
+.timeline {
+  container-type: inline-size;
+}
+@container (max-width:595px) {
+  .date-ticks span:nth-child(even) {
+    display: none;
+  }
+  .timeline .keys button {
+    margin-left: 0;
+  }
+}
+@container (max-width:338px) {
+  .date-ticks span:not(:first-child, :last-child) {
+    display: none;
+  }
+  .date-ticks span:nth-child(4) {
+    display: block;
+  }
+  .plot {
+    margin-left: 4rem;
+  }
+  .tooltip-area {
+    gap: 0.3rem;
+    padding: 0.6rem;
+  }
+  .tooltip-area button {
+    padding: 0.3rem;
+  }
+}
+@media (max-width: 760px) {
+  .daily-strip {
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+  .daily-strip .actions {
+    gap: 0.55rem;
+  }
+  .daily-strip button {
+    padding: 0.55rem 0.67rem;
+    font-size: 0.82rem;
+  }
+  [data-view="Overview"] .stat:first-child:after {
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+    right: 6px;
+    bottom: 8px;
+  }
+  .columns {
+    margin-left: 3.9rem;
+  }
+  .period small {
+    font-size: 0.61rem;
+  }
+  #response {
+    padding: 0.9rem;
+  }
+  .title .tools button {
+    white-space: normal;
+  }
+}
+/* The film has its own type and brand. Keep the playback toolbar off the frames. */
+#intro[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+#intro header {
+  position: static;
+  order: -1;
+  flex: none;
+  padding: max(0.5rem, env(safe-area-inset-top)) 3vw 0.45rem;
+}
+#intro video {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  object-fit: contain;
+}
+#intro .brand {
+  font-size: 1.25rem;
+}
+#intro header button,
+#intro header #guideButton {
+  font-size: 0.84rem;
+  padding: 0.52rem 0.84rem;
+}
+#intro header button svg {
+  height: 17px;
+  width: 17px;
+}
+@media (max-width: 540px) {
+  #intro .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  #intro .brand img {
+    width: 28px;
+  }
+  #intro header button,
+  #intro header #guideButton {
+    padding: 0.48rem 0.55rem;
+  }
+  #intro header .actions {
+    gap: 0.24rem;
+  }
+  #skipIntro svg {
+    display: none;
+  }
+}
+@media (max-width: 340px) {
+  #intro .brand {
+    display: none;
+  }
+  #intro header {
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* A chapter rail on desktop becomes a scrollable strip on phones. */
+body:has(.school[open]) {
+  overflow: hidden;
+}
+.school {
+  width: min(94vw, 900px);
+  padding: 0;
+  --acc: var(--mint);
+  border-color: color-mix(in srgb, var(--mint) 20%, var(--line));
+  container-type: inline-size;
+}
+.school::backdrop {
+  background: #04071ccc;
+  backdrop-filter: blur(9px);
+}
+.school h2 {
+  font-size: clamp(1.4rem, 4cqi, 2.08rem);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  outline: 0;
+}
+.school p {
+  color: var(--dim);
+  margin: 0.8rem 0 1rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.school button {
+  white-space: normal;
+}
+.school:has(.choose) {
+  width: min(94vw, 575px);
+}
+.choose {
+  padding: clamp(1.15rem, 6cqi, 2.3rem);
+  background: radial-gradient(ellipse at 98% 0%, var(--tint), transparent 68%);
+}
+.chapter-tag {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+  color: var(--mint);
+  margin-bottom: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.choose .path,
+.resume {
+  text-align: left;
+  justify-content: flex-start;
+  padding: 1.1rem 1.2rem;
+  width: 100%;
+  margin: 0.75rem 0;
+  gap: 1rem;
+}
+.choose .path {
+  background: var(--bg);
+}
+.choose .path:hover {
+  border-color: var(--mint);
+  background: var(--tint);
+}
+.choose .path svg {
+  width: 30px;
+  height: 30px;
+  color: var(--mint);
+}
+.choose .path b {
+  font-size: 1rem;
+}
+.choose .path small {
+  margin-top: 0.18rem;
+}
+.choose .plain {
+  margin: 0.25rem auto;
+}
+.choose > small {
+  text-align: center;
+}
+.school-top {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1rem 1.4rem;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.school-top b {
+  margin-right: auto;
+}
+.school-top svg {
+  color: var(--mint);
+}
+.school-top button,
+.lesson-foot button {
+  font-size: 0.82rem;
+  padding: 0.45rem 0.8rem;
+}
+.school-progress {
+  background: var(--tint);
+  height: 4px;
+  position: relative;
+}
+.school-progress i {
+  height: 100%;
+  display: block;
+  background: linear-gradient(90deg, #8b75ff, #65ecd3);
+  transition: width 0.35s;
+}
+.school-layout {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+}
+.school-layout main {
+  padding: 1.65rem 2rem;
+  min-width: 0;
+}
+.school-layout .syllabus {
+  background: var(--bg);
+  padding: 1.5rem 0.85rem;
+}
+.syllabus button {
+  justify-content: flex-start;
+  white-space: normal;
+  text-align: left;
+  width: 100%;
+  background: transparent;
+  border-color: transparent;
+  padding: 0.7rem 0.65rem;
+  font-size: 0.84rem;
+}
+.syllabus button.active {
+  background: var(--tint);
+  color: var(--acc);
+}
+.syllabus button:hover {
+  border-color: var(--line);
+}
+.syllabus small,
+.syllabus .chapter-tag {
+  padding: 0 0.65rem;
+  margin: 1rem 0;
+}
+.practice-meter {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.practice-meter div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.95rem 0.85rem;
+  background: var(--bg);
+  border-radius: 14px;
+  min-width: 0;
+}
+.practice-meter div:first-child {
+  background: linear-gradient(130deg, #4e32a0, #332563);
+  color: white;
+  --dim: #e0dafa;
+}
+.practice-meter small {
+  font-size: 0.77rem;
+}
+.practice-meter b {
+  font-size: clamp(1rem, 3cqi, 1.35rem);
+}
+.school pre {
+  font:
+    650 0.95rem/1.6 Manrope,
+    sans-serif;
+  white-space: pre-wrap;
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 1rem;
+}
+.school .row {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.school form .row:last-of-type {
+  margin-bottom: 0.75rem;
+}
+.school .wide-step {
+  width: 100%;
+  margin: 0.65rem 0;
+  padding: 0.85rem;
+}
+.school :is(input, textarea, select) {
+  scroll-margin-top: 90px;
+  margin-bottom: 0.75rem;
+}
+.school form .indicated {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+  animation: indicate 1.7s ease-in-out 2;
+}
+@keyframes indicate {
+  50% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--mint) 19%, transparent);
+  }
+}
+.achieved {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: color-mix(in srgb, var(--mint) 8%, var(--bg));
+  padding: 1.25rem;
+  border-radius: 14px;
+  animation: credit-card 0.45s ease-out;
+}
+.achieved > svg {
+  width: 2rem;
+  height: 2rem;
+  background: var(--mint);
+  color: var(--panel);
+  border-radius: 50%;
+  padding: 6px;
+}
+.achieved h3 {
+  color: var(--mint);
+}
+.achieved p {
+  margin: 0.35rem 0;
+  color: var(--text);
+}
+.achieved > div {
+  flex: 1;
+  min-width: 0;
+}
+@keyframes credit-card {
+  from {
+    transform: perspective(480px) rotateX(-9deg) translateY(8px);
+    opacity: 0.2;
+  }
+}
+.budget-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 1rem;
+  margin-top: 1rem;
+}
+.budget-fields label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.lesson-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 0.85rem;
+}
+.practice-bars .track {
+  margin: 0.5rem 0 1rem;
+}
+.practice-bars div + div .track i {
+  background: #9680ed !important;
+}
+.school .keys button {
+  font-size: 0.83rem;
+}
+@container (max-width:670px) {
+  .school-layout {
+    display: block;
+  }
+  .school-layout main {
+    padding: 1.15rem;
+  }
+  .school-layout .syllabus {
+    display: flex;
+    gap: 0.3rem;
+    overflow-x: auto;
+    padding: 0.6rem 0.75rem;
+  }
+  .syllabus small,
+  .syllabus .chapter-tag,
+  .syllabus svg {
+    display: none;
+  }
+  .syllabus button {
+    width: auto;
+    flex-shrink: 0;
+    padding: 0.45rem 0.68rem;
+    font-size: 0.78rem;
+  }
+  .practice-meter {
+    gap: 0.4rem;
+  }
+  .practice-meter div {
+    padding: 0.75rem 0.5rem;
+  }
+  .practice-meter small {
+    font-size: 0.72rem;
+  }
+  .school-top {
+    gap: 0.3rem;
+    font-size: 0.83rem;
+    padding: 0.7rem 0.8rem;
+  }
+  .school-top button,
+  .lesson-foot button {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.79rem;
+  }
+  .school-top svg {
+    display: none;
+  }
+  .achieved {
+    gap: 0.6rem;
+    padding: 1rem;
+  }
+  .achieved > svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+@container (max-width:380px) {
+  .budget-fields {
+    grid-template-columns: 1fr;
+  }
+  .school-top {
+    flex-wrap: wrap;
+  }
+  .practice-meter small {
+    font-size: 0.67rem;
+  }
+  .practice-meter div {
+    padding: 0.6rem 0.34rem;
+  }
+  .school-layout main {
+    padding: 0.9rem;
+  }
+  .choose .path {
+    padding: 0.85rem;
+    gap: 0.7rem;
+  }
+}
+
+/* Deposits slide into the wallet. Keep it clear of the account figure. */
+[data-view="Overview"] .stat:first-child:before {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 43px;
+  height: 24px;
+  border-radius: 4px 6px 8px 8px;
+  border: 1px solid #ffffff57;
+  background: linear-gradient(140deg, #907ffa, #5645bd);
+  box-shadow: 0 3px #38268a;
+  transform: rotate(-9deg);
+  z-index: 1;
+  pointer-events: none;
+  animation: pocket 0.94s ease-out;
+}
+[data-view="Overview"] .stat:first-child:after {
+  bottom: 19px;
+  right: 12px;
+}
+[data-view="Overview"] .stat:first-child > small {
+  padding-right: 45px;
+}
+@keyframes pocket {
+  0%,
+  60% {
+    transform: translateY(3px) rotate(-7deg);
+  }
+  80% {
+    transform: translateY(5px) rotate(-12deg);
+  }
+}
+.choose-wallet {
+  float: right;
+  width: clamp(80px, 24cqi, 128px);
+  aspect-ratio: 1;
+  margin: -0.55rem -0.3rem 0 0.7rem;
+  background: url(wallet.png) center/contain no-repeat;
+  mask-image: radial-gradient(closest-side, black 75%, transparent);
+  animation: reveal-wallet 1.1s cubic-bezier(0.17, 0.64, 0.21, 1);
+}
+@keyframes reveal-wallet {
+  from {
+    opacity: 0;
+    transform: perspective(350px) rotateY(48deg) rotateZ(-18deg)
+      translateZ(-130px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.choose .path {
+  clear: both;
+}
+@media (max-width: 760px) {
+  [data-view="Overview"] .stat:first-child:before {
+    width: 28px;
+    height: 16px;
+    bottom: 5px;
+    right: 6px;
+  }
+  [data-view="Overview"] .stat:first-child:after {
+    bottom: 12px;
+    right: 6px;
+  }
+  [data-view="Overview"] .stat:first-child > small {
+    padding-right: 23px;
+  }
+}
+@media (max-width: 470px) {
+  .choose-wallet {
+    width: 75px;
+    margin-top: 0.25rem;
+  }
+  .choose .chapter-tag {
+    font-size: 0.69rem;
+    letter-spacing: 0.06em;
+  }
+  .choose h2 {
+    font-size: 1.3rem;
+  }
+}

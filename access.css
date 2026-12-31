@@ -1,0 +1,477 @@
+#account-gateway[hidden],
+[data-account-retry][hidden],
+[data-account-error][hidden] {
+  display: none !important;
+}
+#account-gateway {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(18px, 4vw, 64px);
+  color: #f4f4ff;
+  background:
+    radial-gradient(ellipse at 18% 22%, #253759, transparent 48%),
+    radial-gradient(ellipse at 85% 80%, #2b1b53, transparent 45%), #0a0d1c;
+}
+.access-layout {
+  width: min(1060px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 84px);
+  align-items: center;
+}
+.access-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 24px;
+}
+.access-visual .brand {
+  font-size: 1.5rem;
+}
+.access-visual .brand img {
+  width: 34px;
+  height: 34px;
+}
+.access-kicker {
+  display: block;
+  color: #6ee7b7;
+  margin-bottom: 8px;
+  font-size: 0.93rem;
+  font-weight: 700;
+}
+.access-visual h1 {
+  font-size: clamp(42px, 5.5vw, 74px);
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 1.03;
+}
+.access-visual h1 em {
+  color: #c1adff;
+  font-style: normal;
+}
+.access-visual p {
+  margin-top: 14px;
+  max-width: 400px;
+  font-size: 1rem;
+  color: #b6c2df;
+}
+.access-art {
+  max-height: 280px;
+  width: 100%;
+  object-fit: contain;
+  object-position: left center;
+  mix-blend-mode: screen;
+}
+.access-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  background: #151a31eb;
+  border: 1px solid #3c4568;
+  border-radius: 24px;
+  padding: clamp(22px, 4vw, 36px);
+  box-shadow: 0 28px 100px #0007;
+}
+.access-card h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+}
+.access-card p,
+.access-card small {
+  color: #aab7d5;
+}
+.access-card small {
+  display: block;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.access-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: 14px;
+  background: #0d1122;
+}
+.access-switch button {
+  border: 0;
+  background: transparent;
+}
+.access-switch button[aria-pressed="true"] {
+  background: #2b3150;
+  color: #e4dbff;
+  box-shadow: 0 2px 7px #0004;
+}
+.access-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.access-card label {
+  display: grid;
+  gap: 7px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.access-card input {
+  width: 100%;
+  min-height: 46px;
+  background: #0c1123;
+  color: white;
+  border: 1px solid #3c4568;
+  border-radius: 11px;
+  padding: 10px 12px;
+}
+.access-card button.primary {
+  color: #121024;
+  background: #c1adff;
+  border-color: #c1adff;
+}
+.access-card button.secondary {
+  background: #111629;
+  color: #ebedff;
+}
+.access-card button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+#access-error:not(:empty) {
+  color: #ffbb9e;
+  font-size: 0.9rem;
+}
+#access-error:empty {
+  display: none;
+}
+.access-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #aab7d5;
+  font-size: 0.85rem;
+}
+.access-divider::before,
+.access-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #37405d;
+}
+[data-account-status][data-state="error"],
+[data-account-error] {
+  color: var(--warn);
+}
+[data-account-status][data-state="pending"] {
+  color: var(--dim);
+}
+.account-badge {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .access-layout {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    gap: 25px;
+  }
+  .access-visual {
+    gap: 12px;
+  }
+  .access-visual h1 {
+    font-size: clamp(34px, 8vw, 48px);
+  }
+  .access-visual p {
+    font-size: 0.95rem;
+    margin-top: 8px;
+  }
+  .access-art {
+    display: none;
+  }
+}
+
+/* Keep the gateway compact on short screens and wrap account controls. */
+.access-card input {
+  margin: 0;
+}
+.access-card p {
+  margin: 0;
+}
+.access-card button {
+  min-height: 44px;
+}
+.access-card {
+  gap: 13px;
+}
+.account-choices,
+.welcome footer {
+  flex-wrap: wrap;
+}
+.account-name,
+.welcome footer {
+  overflow-wrap: anywhere;
+}
+.account-sync {
+  padding: 0.8rem 1rem;
+  background: var(--panel);
+  border-radius: 12px;
+}
+[data-account-retry] {
+  margin: 0.65rem 0;
+}
+@media (max-width: 760px) {
+  #account-gateway {
+    padding: 18px;
+  }
+  .access-visual > div:nth-child(2) {
+    display: none;
+  }
+  .access-layout {
+    gap: 16px;
+  }
+  .access-card {
+    padding: 18px;
+    gap: 11px;
+  }
+  .access-card form {
+    gap: 11px;
+  }
+  .access-switch button {
+    padding-inline: 0.4rem;
+  }
+  .access-card label {
+    gap: 4px;
+  }
+  .access-card input {
+    min-height: 42px;
+  }
+}
+
+/* V9 profile controls use the existing access card and theme. */
+#root[hidden] {
+  display: none !important;
+}
+.access-card,
+.access-switch button,
+.profile-row button {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.access-card .snapshot {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 500;
+  color: #d7dcf7;
+}
+.access-card input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  padding: 0;
+  accent-color: #c1adff;
+}
+.access-card input[type="file"] {
+  min-width: 0;
+  max-width: 100%;
+  font-size: 0.875rem;
+}
+.access-card :focus-visible {
+  outline: 2px solid #c1adff;
+  outline-offset: 3px;
+}
+.access-card .primary:focus-visible {
+  outline-color: white;
+}
+.access-card .plain {
+  color: #c1adff;
+}
+.access-card .warn {
+  color: #ffbb9e;
+}
+.access-card h2:focus {
+  outline: 0;
+}
+.access-card h2 {
+  letter-spacing: -0.04em;
+}
+.access-card small + small {
+  margin-top: -6px;
+}
+.access-switch button {
+  padding-inline: 8px;
+  line-height: 1.25;
+  min-width: 0;
+  font-size: 0.91rem;
+}
+.profile-list {
+  display: grid;
+  gap: 8px;
+  max-height: 34svh;
+  overflow: auto;
+  padding: 6px 4px;
+}
+.profile-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px;
+}
+.profile-row .profile-label {
+  display: block;
+  min-width: 0;
+  text-align: left;
+}
+.profile-row button {
+  padding-inline: 12px;
+}
+.profile-row .profile-label:hover {
+  border-color: #c1adff;
+}
+.access-card p,
+.access-card small {
+  line-height: 1.45;
+}
+.access-card .backup-picker {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 960px) {
+  .top [data-account-status] {
+    font-size: 0.73rem;
+    line-height: 1.1;
+  }
+}
+@media (max-width: 520px) {
+  .top [data-account-status]:not([data-state="error"]) {
+    display: none;
+  }
+}
+
+/* Login and sign-up screen transitions. */
+@keyframes access-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+}
+.access-card { animation: access-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .access-card { animation: none; }
+}
+
+/* 3D scene, card tilt and entry transition. */
+.fx-bg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; z-index: 1; }
+.fx-bg[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #account-gateway { overflow-x: hidden; }
+  /* Perspective sits on the card so the wallet art keeps its blend. */
+  .access-card {
+    transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.2s ease-out, box-shadow 0.3s;
+    animation: access-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    box-shadow: 0 28px 100px #0007, 0 0 45px #c1adff26;
+  }
+  @keyframes access-in {
+    from { opacity: 0; transform: perspective(1200px) translateZ(-380px) rotateY(-55deg) rotateX(12deg); }
+  }
+  #root.fx-land { animation: fx-land 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  @keyframes fx-land { from { opacity: 0; transform: perspective(1200px) translateZ(-260px) rotateX(9deg); } }
+}
+.fx-warp { position: fixed; inset: 0; z-index: 1000; background: #080a18; display: grid; place-items: center; transition: opacity 0.55s, transform 0.55s; }
+.fx-warp canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fx-warp h2 { position: relative; color: #fff; font-size: clamp(28px, 7vw, 64px); text-align: center; padding: 20px; text-shadow: 0 0 24px #c1adff; overflow-wrap: anywhere; }
+.fx-warp.fx-out { opacity: 0; transform: scale(1.35); pointer-events: none; }
+
+/* 3D page turns. Entrance effects inside the page are off so only one motion runs. */
+html.fx-vt .title .heading-text, html.fx-vt .section-art.arrive .light-rig { animation: none !important; }
+html.fx-moving :is(#root .content, #root > .welcome) { view-transition-name: fx-page; }
+/* Cube turn: both pages rotate together around one shared centre behind the screen. */
+::view-transition-group(fx-page) { animation-duration: 1s; }
+::view-transition-image-pair(fx-page) { isolation: auto; }
+::view-transition-old(fx-page), ::view-transition-new(fx-page) { mix-blend-mode: normal; backface-visibility: hidden; height: auto; border-radius: 18px; }
+::view-transition-old(fx-page) { animation: fx-leave 1s cubic-bezier(0.65, 0, 0.35, 1) both; }
+::view-transition-new(fx-page) { animation: fx-arrive 1s cubic-bezier(0.65, 0, 0.35, 1) both; }
+@keyframes fx-leave {
+  from { transform: perspective(1600px) translateZ(-40vw) rotateY(0deg) translateZ(40vw); }
+  50% { transform: perspective(1600px) translateZ(-58vw) rotateY(calc(var(--fx-dir) * -45deg)) translateZ(40vw); }
+  to { transform: perspective(1600px) translateZ(-40vw) rotateY(calc(var(--fx-dir) * -90deg)) translateZ(40vw); opacity: 0; }
+}
+@keyframes fx-arrive {
+  from { transform: perspective(1600px) translateZ(-40vw) rotateY(calc(var(--fx-dir) * 90deg)) translateZ(40vw); opacity: 0; }
+  50% { transform: perspective(1600px) translateZ(-58vw) rotateY(calc(var(--fx-dir) * 45deg)) translateZ(40vw); opacity: 1; }
+  to { transform: perspective(1600px) translateZ(-40vw) rotateY(0deg) translateZ(40vw); }
+}
+
+/* One signature 3D move per section; other tabs keep the cube. */
+::view-transition-old(fx-page), ::view-transition-new(fx-page) { transform-origin: var(--fx-origin, 50% 50%); }
+html[data-fx="tunnel"] { --fx-origin: 50% 40%; }
+html[data-fx="tunnel"]::view-transition-old(fx-page) { animation: tunnel-out .5s cubic-bezier(.55,0,.9,.5) both; }
+html[data-fx="tunnel"]::view-transition-new(fx-page) { animation: tunnel-in .7s .32s cubic-bezier(.16,1,.3,1) both; }
+@keyframes tunnel-out { to { opacity: 0; transform: perspective(1500px) translateZ(700px); } }
+@keyframes tunnel-in { from { opacity: 0; transform: perspective(1500px) translateZ(-1500px) rotateZ(-8deg); } }
+html[data-fx="flip"] { --fx-origin: 50% 50%; }
+html[data-fx="flip"]::view-transition-old(fx-page) { animation: flip-out .5s cubic-bezier(.55,0,.9,.5) both; }
+html[data-fx="flip"]::view-transition-new(fx-page) { animation: flip-in .7s .32s cubic-bezier(.16,1,.3,1) both; }
+@keyframes flip-out { to { opacity: 0; transform: perspective(1500px) rotateY(-90deg) scale(.8); } }
+@keyframes flip-in { from { opacity: 0; transform: perspective(1500px) rotateY(90deg) scale(.8); } }
+html[data-fx="roll"] { --fx-origin: 50% 50%; }
+html[data-fx="roll"]::view-transition-old(fx-page) { animation: roll-out .5s cubic-bezier(.55,0,.9,.5) both; }
+html[data-fx="roll"]::view-transition-new(fx-page) { animation: roll-in .7s .32s cubic-bezier(.16,1,.3,1) both; }
+@keyframes roll-out { to { opacity: 0; transform: perspective(1500px) translateY(-45%) rotateX(80deg) scale(.8); } }
+@keyframes roll-in { from { opacity: 0; transform: perspective(1500px) translateY(55%) rotateX(-80deg) scale(.8); } }
+html[data-fx="door"] { --fx-origin: 0% 50%; }
+html[data-fx="door"]::view-transition-old(fx-page) { animation: door-out .5s cubic-bezier(.55,0,.9,.5) both; }
+html[data-fx="door"]::view-transition-new(fx-page) { animation: door-in .7s .32s cubic-bezier(.16,1,.3,1) both; }
+@keyframes door-out { to { opacity: 0; transform: perspective(1500px) rotateY(-105deg); } }
+@keyframes door-in { from { opacity: 0; transform: perspective(1500px) translateZ(-700px); } }
+html[data-fx="calendar"] { --fx-origin: 50% 0%; }
+html[data-fx="calendar"]::view-transition-old(fx-page) { animation: calendar-out .5s cubic-bezier(.55,0,.9,.5) both; }
+html[data-fx="calendar"]::view-transition-new(fx-page) { animation: calendar-in .7s .32s cubic-bezier(.16,1,.3,1) both; }
+@keyframes calendar-out { to { opacity: 0; transform: perspective(1500px) rotateX(105deg); } }
+@keyframes calendar-in { from { opacity: 0; transform: perspective(1500px) translateZ(-600px); } }
+html[data-fx="spiral"] { --fx-origin: 50% 40%; }
+html[data-fx="spiral"]::view-transition-old(fx-page) { animation: spiral-out .5s cubic-bezier(.55,0,.9,.5) both; }
+html[data-fx="spiral"]::view-transition-new(fx-page) { animation: spiral-in .7s .32s cubic-bezier(.16,1,.3,1) both; }
+@keyframes spiral-out { to { opacity: 0; transform: perspective(1500px) translateZ(-1200px) rotateZ(160deg) scale(.4); } }
+@keyframes spiral-in { from { opacity: 0; transform: perspective(1500px) translateZ(500px) rotateZ(-90deg) scale(1.3); } }
+html[data-fx="deck"] { --fx-origin: 50% 100%; }
+html[data-fx="deck"]::view-transition-old(fx-page) { animation: deck-out .5s cubic-bezier(.55,0,.9,.5) both; }
+html[data-fx="deck"]::view-transition-new(fx-page) { animation: deck-in .7s .32s cubic-bezier(.16,1,.3,1) both; }
+@keyframes deck-out { to { opacity: 0; transform: perspective(1500px) translateX(-115%) rotateZ(-14deg) rotateY(35deg); } }
+@keyframes deck-in { from { opacity: 0; transform: perspective(1500px) translateY(30%) translateZ(-700px) rotateX(35deg); } }
+html[data-fx="swing"] { --fx-origin: 50% 0%; }
+html[data-fx="swing"]::view-transition-old(fx-page) { animation: swing-out .5s cubic-bezier(.55,0,.9,.5) both; }
+html[data-fx="swing"]::view-transition-new(fx-page) { animation: swing-in .7s .32s cubic-bezier(.16,1,.3,1) both; }
+@keyframes swing-out { to { opacity: 0; transform: perspective(1500px) translateZ(-500px) rotateY(60deg) translateX(60%); } }
+@keyframes swing-in { from { opacity: 0; transform: perspective(1500px) rotateX(-95deg); } }
+html[data-fx="fold"] { --fx-origin: 100% 50%; }
+html[data-fx="fold"]::view-transition-old(fx-page) { animation: fold-out .5s cubic-bezier(.55,0,.9,.5) both; }
+html[data-fx="fold"]::view-transition-new(fx-page) { animation: fold-in .7s .32s cubic-bezier(.16,1,.3,1) both; }
+@keyframes fold-out { to { opacity: 0; transform: perspective(1500px) rotateX(-85deg) scale(.85); } }
+@keyframes fold-in { from { opacity: 0; transform: perspective(1500px) rotateY(-100deg); } }
+
+/* Click bursts, tilt and pop-up entrances. */
+.fx-burst { position: fixed; z-index: 1001; pointer-events: none; }
+.fx-burst i { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; font: 700 12px/18px sans-serif; font-style: normal; text-align: center; }
+.fx-burst .spark { left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: #c1adff; box-shadow: 0 0 12px #c1adff; }
+.fx-burst .spark:nth-child(even) { background: #6ee7b7; box-shadow: 0 0 12px #6ee7b7; }
+.fx-burst .hex { left: -20px; top: -20px; width: 40px; height: 40px; background: #c1adff66; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%, 8% 50%, 29% 92%, 71% 92%, 92% 50%, 71% 8%, 29% 8%, 8% 50%, 0 50%); }
+.fx-burst .ring { left: -18px; top: -18px; width: 36px; height: 36px; border: 2px solid #6ee7b7; border-radius: 50%; box-shadow: 0 0 10px #6ee7b788; }
+.fx-burst .tile { width: 12px; height: 12px; left: -6px; top: -6px; background: linear-gradient(135deg, #c1adff, #6ee7b7); border-radius: 2px; }
+.fx-burst .coin { border-radius: 50%; background: #f5c76b; color: #4a3200; }
+.card, .stat, .daily-strip { transition: transform 0.2s ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+  #dialog[open] { animation: fx-pop 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  @keyframes fx-pop { from { opacity: 0; transform: perspective(1200px) translateZ(-500px) rotateX(-35deg); } }
+  #toast:not(:empty) { animation: fx-toast 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  @keyframes fx-toast { from { opacity: 0; rotate: x 90deg; } }
+}
+
+/* Particles stay behind the text and card; wallet art keeps its blend. */
+.access-card, .access-visual > :not(.access-art) { position: relative; z-index: 2; }
+
+/* Page turns finish in 0.45s. */
+::view-transition-group(fx-page) { animation-duration: .45s; }
+html::view-transition-old(fx-page), html::view-transition-new(fx-page) { animation-duration: .45s; }
+html[data-fx]:not([data-fx="cube"])::view-transition-old(fx-page) { animation-duration: .2s; }
+html[data-fx]:not([data-fx="cube"])::view-transition-new(fx-page) { animation-duration: .3s; animation-delay: .15s; }
+
+:root:not(.light) .keys, :root:not(.light) .columns { --acc: #cba0fd; }
